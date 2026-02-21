@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Storyteller — Personal Site</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --blush: #e8c9bb;
+      --rose: #c97d6e;
+      --wine: #7a3f3f;
+      --mist: #b8c4c2;
+      --forest: #4a5c54;
+      --ink: #2a2220;
+      --gold: #c8a96e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--rose);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--rose);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease-out, width 0.3s, height 0.3s;
+      opacity: 0.5;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.4;
+    }
+
+    /* ─── HERO ─────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 80px 60px 80px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 0.3s;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--cream) 0%, transparent 40%);
+      z-index: 1;
+    }
+
+    .hero-graphic {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-art {
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      animation: fadeIn 1.8s ease forwards 0.8s;
+    }
+
+    .label-small {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.5s;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 400;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--wine);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.5vw, 28px);
+      color: var(--forest);
+      font-weight: 400;
+      margin-bottom: 32px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-tagline {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink);
+      max-width: 380px;
+      opacity: 0.8;
+      margin-bottom: 48px;
+      font-style: italic;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1s;
+    }
+
+    .btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 28px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--wine);
+      color: var(--cream);
+      border: 1.5px solid var(--wine);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--wine);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--mist);
+    }
+    .btn-secondary:hover {
+      border-color: var(--wine);
+      color: var(--wine);
+    }
+
+    /* Decorative elements */
+    .deco-line {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 80px;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.5s;
+    }
+
+    .deco-line span {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--mist);
+    }
+
+    .deco-line::before, .deco-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--mist), transparent);
+    }
+
+    /* ─── SECTION SHARED ─────────────────── */
+    section {
+      padding: 120px 80px;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--rose);
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+
+    /* ─── ABOUT ──────────────────────────── */
+    #about {
+      background: var(--ink);
+      color: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    #about .section-label { color: var(--gold); }
+    #about .section-label::after { background: var(--gold); }
+    #about .section-heading { color: var(--cream); }
+
+    .about-text p {
+      font-weight: 300;
+      margin-bottom: 20px;
+      font-size: 17px;
+      opacity: 0.85;
+    }
+
+    .about-text em {
+      font-style: italic;
+      color: var(--blush);
+      opacity: 1;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .stat {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 20px;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* ─── WORK ───────────────────────────── */
+    #work {
+      background: var(--cream);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .work-card {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: var(--blush);
+      cursor: none;
+    }
+
+    .work-card-inner {
+      position: absolute;
+      inset: 0;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(42,34,32,0.7) 0%, transparent 60%);
+      transition: background 0.4s ease;
+    }
+
+    .work-card:hover .work-card-inner {
+      background: linear-gradient(to top, rgba(42,34,32,0.88) 0%, rgba(42,34,32,0.2) 100%);
+    }
+
+    .work-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-card:hover .work-card-bg { transform: scale(1.04); }
+
+    .work-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .work-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.3;
+    }
+
+    .work-desc {
+      font-size: 13px;
+      color: var(--blush);
+      font-weight: 300;
+      margin-top: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.4s ease;
+    }
+
+    .work-card:hover .work-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SVG chart backgrounds */
+    .bg-chart-1 { background: linear-gradient(135deg, #b8c4c2 0%, #8fa8a2 100%); }
+    .bg-chart-2 { background: linear-gradient(135deg, #e8c9bb 0%, #c97d6e 100%); }
+    .bg-chart-3 { background: linear-gradient(135deg, #c8a96e 0%, #a07a3a 100%); }
+
+    /* ─── SKILLS ─────────────────────────── */
+    #skills {
+      background: var(--cream);
+      border-top: 1px solid var(--blush);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--blush);
+      font-weight: 300;
+      font-size: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-item::before {
+      content: '';
+      position: absolute;
+      left: -100%;
+      top: 0; bottom: 0;
+      width: 100%;
+      background: linear-gradient(to right, var(--blush), transparent);
+      transition: left 0.5s ease;
+      opacity: 0.3;
+    }
+
+    .skill-item:hover::before { left: 0; }
+
+    .skill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex-shrink: 0;
+    }
+
+    .skill-name { flex: 1; }
+
+    .skill-bar {
+      width: 80px;
+      height: 2px;
+      background: var(--blush);
+      position: relative;
+    }
+
+    .skill-fill {
+      position: absolute;
+      top: 0; left: 0; height: 100%;
+      background: linear-gradient(to right, var(--rose), var(--gold));
+    }
+
+    /* ─── PHILOSOPHY ─────────────────────── */
+    #philosophy {
+      background: var(--wine);
+      color: var(--cream);
+      text-align: center;
+      padding: 120px 120px;
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      line-height: 0.6;
+      color: var(--rose);
+      opacity: 0.4;
+      display: block;
+      margin-bottom: 40px;
+    }
+
+    .philosophy-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3.5vw, 44px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.4;
+      max-width: 800px;
+      margin: 0 auto 24px;
+    }
+
+    .philosophy-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* Swift-inspired lyric ticker */
+    .ticker {
+      background: var(--blush);
+      overflow: hidden;
+      padding: 14px 0;
+      border-top: 1px solid var(--rose);
+      border-bottom: 1px solid var(--rose);
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+      gap: 0;
+    }
+
+    .ticker-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--wine);
+      padding: 0 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ticker-item::after {
+      content: '✦';
+      color: var(--rose);
+      font-size: 8px;
+    }
+
+    /* ─── CONTACT ────────────────────────── */
+    #contact {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-intro {
+      font-size: 16px;
+      font-weight: 300;
+      max-width: 360px;
+      opacity: 0.8;
+      margin-bottom: 40px;
+    }
+
+    .contact-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-links li a {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--blush);
+      transition: all 0.3s ease;
+    }
+
+    .contact-links li a:hover {
+      color: var(--rose);
+      padding-left: 8px;
+    }
+
+    .contact-links li a span {
+      color: var(--rose);
+      font-size: 10px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    input, textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--blush);
+      padding: 12px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.3s ease;
+      resize: none;
+    }
+
+    input:focus, textarea:focus {
+      border-bottom-color: var(--rose);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--mist);
+      font-style: italic;
+    }
+
+    .form-submit {
+      align-self: flex-start;
+      margin-top: 12px;
+    }
+
+    /* ─── FOOTER ─────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 32px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-sig {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .footer-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.35;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    @keyframes drawLine {
+      from { stroke-dashoffset: 800; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .animate-float { animation: float 6s ease-in-out infinite; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: 24px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(245,240,232,0.9) 0%, transparent 100%);
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--rose); }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 32px 80px; }
+      section { padding: 80px 32px; }
+      #about, #skills, #contact { grid-template-columns: 1fr; gap: 48px; }
+      .work-grid { grid-template-columns: 1fr; }
+      nav { padding: 20px 32px; }
+      .nav-links { display: none; }
+      footer { padding: 24px 32px; flex-direction: column; gap: 8px; text-align: center; }
+      #philosophy { padding: 80px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="nav-logo">your name</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="label-small">✦ Data Storyteller</p>
+      <h1 class="hero-name">Alyson<br /><em>La</em></h1>
+      <p class="hero-title">Turning data into narratives</p>
+      <p class="hero-tagline">"Long story short, the data had something to say — I just helped it speak."</p>
+      <div class="cta-group">
+        <a href="#work" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-graphic">
+        <svg class="chart-art" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <!-- Background fill -->
+          <rect width="600" height="700" fill="#e8c9bb" opacity="0.4" />
+
+          <!-- Grid lines -->
+          <g stroke="#c97d6e" stroke-width="0.5" opacity="0.2">
+            <line x1="0" y1="140" x2="600" y2="140" />
+            <line x1="0" y1="280" x2="600" y2="280" />
+            <line x1="0" y1="420" x2="600" y2="420" />
+            <line x1="0" y1="560" x2="600" y2="560" />
+            <line x1="120" y1="0" x2="120" y2="700" />
+            <line x1="240" y1="0" x2="240" y2="700" />
+            <line x1="360" y1="0" x2="360" y2="700" />
+            <line x1="480" y1="0" x2="480" y2="700" />
+          </g>
+
+          <!-- Area chart fill -->
+          <path d="M0 560 C80 500, 160 300, 240 260 C320 220, 400 340, 480 200 C540 100, 580 80, 600 60 L600 700 L0 700Z"
+            fill="url(#areaGrad)" opacity="0.4"/>
+
+          <!-- Main line -->
+          <path d="M0 560 C80 500, 160 300, 240 260 C320 220, 400 340, 480 200 C540 100, 580 80, 600 60"
+            fill="none" stroke="#7a3f3f" stroke-width="2.5"
+            stroke-dasharray="800" stroke-dashoffset="800"
+            style="animation: drawLine 2.5s ease forwards 1.2s;" />
+
+          <!-- Dots -->
+          <g fill="#c97d6e" opacity="0">
+            <circle cx="240" cy="260" r="6" style="animation: fadeIn 0.5s ease forwards 2.5s;"/>
+            <circle cx="480" cy="200" r="6" style="animation: fadeIn 0.5s ease forwards 2.7s;"/>
+            <circle cx="600" cy="60"  r="6" style="animation: fadeIn 0.5s ease forwards 2.9s;"/>
+          </g>
+
+          <!-- Scatter dots (decoration) -->
+          <g fill="#c8a96e" opacity="0.5">
+            <circle cx="80"  cy="400" r="3"/>
+            <circle cx="160" cy="480" r="2"/>
+            <circle cx="300" cy="350" r="4"/>
+            <circle cx="420" cy="420" r="2.5"/>
+            <circle cx="520" cy="300" r="3"/>
+            <circle cx="80"  cy="180" r="2"/>
+            <circle cx="200" cy="120" r="3.5"/>
+            <circle cx="380" cy="80"  r="2"/>
+          </g>
+
+          <!-- Bar chart elements -->
+          <g opacity="0.2" fill="#7a3f3f">
+            <rect x="50"  y="520" width="40" height="80"/>
+            <rect x="110" y="480" width="40" height="120"/>
+            <rect x="170" y="440" width="40" height="160"/>
+            <rect x="230" y="390" width="40" height="210"/>
+          </g>
+
+          <!-- Annotations -->
+          <text x="250" y="240" font-family="DM Mono, monospace" font-size="10" fill="#7a3f3f" opacity="0.7" letter-spacing="0.1em">PEAK INSIGHT</text>
+          <line x1="240" y1="244" x2="240" y2="260" stroke="#7a3f3f" stroke-width="1" opacity="0.5"/>
+
+          <!-- Floating sparkles -->
+          <text x="520" y="160" font-size="14" fill="#c8a96e" opacity="0.7" style="animation: float 4s ease-in-out infinite;">✦</text>
+          <text x="100"  y="300" font-size="10" fill="#c97d6e" opacity="0.5" style="animation: float 5s ease-in-out infinite 1s;">✦</text>
+          <text x="350"  y="120" font-size="12" fill="#7a3f3f" opacity="0.4" style="animation: float 6s ease-in-out infinite 0.5s;">✦</text>
+
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c97d6e"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+    <div class="deco-line">
+      <span>Data · Narrative · Design</span>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Data Visualization</span>
+      <span class="ticker-item">Storytelling</span>
+      <span class="ticker-item">Long Story Short, I'm a Data Nerd</span>
+      <span class="ticker-item">Python</span>
+      <span class="ticker-item">Fearless Analysis</span>
+      <span class="ticker-item">Dashboard Design</span>
+      <span class="ticker-item">All Too Clear Insights</span>
+      <span class="ticker-item">SQL</span>
+      <span class="ticker-item">The Data Never Changes</span>
+      <span class="ticker-item">Tableau</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Data Visualization</span>
+      <span class="ticker-item">Storytelling</span>
+      <span class="ticker-item">Long Story Short, I'm a Data Nerd</span>
+      <span class="ticker-item">Python</span>
+      <span class="ticker-item">Fearless Analysis</span>
+      <span class="ticker-item">Dashboard Design</span>
+      <span class="ticker-item">All Too Clear Insights</span>
+      <span class="ticker-item">SQL</span>
+      <span class="ticker-item">The Data Never Changes</span>
+      <span class="ticker-item">Tableau</span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about" class="reveal">
+    <div>
+      <p class="section-label">About Me</p>
+      <h2 class="section-heading">I speak <em style="color: var(--gold);">fluent</em><br />data & human.</h2>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">TS Albums on Repeat</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">01</div>
+          <div class="stat-label">Story at a Time</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>Hi! I'm a data storyteller who believes every dataset has a story begging to be told — and that <em>story deserves a beautiful stage</em>.</p>
+      <p>I work at the intersection of analysis, design, and communication. I take complex numbers and transform them into visuals and narratives that <em>actually make people feel something</em>.</p>
+      <p>When I'm not wrangling datasets, I'm probably perfecting my Taylor Swift ranking spreadsheet (yes, it's color-coded).</p>
+      <p style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-top: 8px;">Based in [Your City] · Open to work</p>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" style="padding: 120px 0; background: var(--cream);">
+    <div style="padding: 0 80px 48px;" class="reveal">
+      <p class="section-label">Featured Work</p>
+      <h2 class="section-heading">Stories I've told<br />with numbers.</h2>
+    </div>
+    <div class="work-grid reveal">
+      <div class="work-card bg-chart-1">
+        <div class="work-card-bg">
+          <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.6">
+            <path d="M0 400 Q100 200, 200 250 T400 100" fill="none" stroke="white" stroke-width="2"/>
+            <circle cx="200" cy="250" r="8" fill="white" opacity="0.8"/>
+            <circle cx="300" cy="175" r="5" fill="white" opacity="0.6"/>
+            <rect x="40" y="350" width="50" height="100" fill="white" opacity="0.15"/>
+            <rect x="100" y="300" width="50" height="150" fill="white" opacity="0.15"/>
+            <rect x="160" y="280" width="50" height="170" fill="white" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="work-card-inner">
+          <p class="work-tag">Dashboard Design</p>
+          <h3 class="work-title">Urban Growth<br />Patterns, 2015–2024</h3>
+          <p class="work-desc">An interactive exploration of how cities expand — and who gets left behind.</p>
+        </div>
+      </div>
+      <div class="work-card bg-chart-2">
+        <div class="work-card-bg">
+          <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+            <circle cx="200" cy="200" r="120" fill="none" stroke="white" stroke-width="1.5"/>
+            <circle cx="200" cy="200" r="80" fill="none" stroke="white" stroke-width="1"/>
+            <circle cx="200" cy="200" r="40" fill="none" stroke="white" stroke-width="0.8"/>
+            <path d="M200 200 L200 80" stroke="white" stroke-width="2"/>
+            <path d="M200 200 L310 260" stroke="white" stroke-width="2"/>
+            <path d="M200 200 L90 260" stroke="white" stroke-width="2"/>
+            <circle cx="200" cy="200" r="8" fill="white"/>
+          </svg>
+        </div>
+        <div class="work-card-inner">
+          <p class="work-tag">Data Analysis</p>
+          <h3 class="work-title">The Geography<br />of Opportunity</h3>
+          <p class="work-desc">Mapping economic mobility across ZIP codes using census microdata.</p>
+        </div>
+      </div>
+      <div class="work-card bg-chart-3">
+        <div class="work-card-bg">
+          <svg viewBox="0 0 400 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+            <g fill="white">
+              <rect x="30" y="380" width="30" height="80" opacity="0.2"/>
+              <rect x="80" y="300" width="30" height="160" opacity="0.3"/>
+              <rect x="130" y="240" width="30" height="220" opacity="0.4"/>
+              <rect x="180" y="200" width="30" height="260" opacity="0.5"/>
+              <rect x="230" y="160" width="30" height="300" opacity="0.6"/>
+              <rect x="280" y="120" width="30" height="340" opacity="0.7"/>
+              <rect x="330" y="80" width="30" height="380" opacity="0.8"/>
+            </g>
+            <path d="M45 380 Q130 240, 245 160 T360 80" fill="none" stroke="white" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="work-card-inner">
+          <p class="work-tag">Narrative Report</p>
+          <h3 class="work-title">Climate Signals:<br />A Visual Essay</h3>
+          <p class="work-desc">Translating 30 years of climate data into a story anyone can understand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section id="philosophy">
+    <span class="quote-mark">"</span>
+    <p class="philosophy-quote">Data is never just numbers. It's people, patterns, and the stories we choose to tell — or ignore.</p>
+    <p class="philosophy-sub">✦ My guiding principle ✦</p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="reveal">
+    <div>
+      <p class="section-label">My Toolkit</p>
+      <h2 class="section-heading">The instruments<br />of the craft.</h2>
+      <p style="font-size: 15px; font-weight: 300; opacity: 0.7; max-width: 300px;">From raw wrangling to polished presentation — here's how I make data sing.</p>
+    </div>
+    <div>
+      <ul class="skill-list">
+        <li class="skill-item">
+          <span class="skill-dot"></span>
+          <span class="skill-name">Python · Pandas · NumPy</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div>
+        </li>
+        <li class="skill-item">
+          <span class="skill-dot"></span>
+          <span class="skill-name">Data Visualization (D3, Tableau)</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div>
+        </li>
+        <li class="skill-item">
+          <span class="skill-dot"></span>
+          <span class="skill-name">SQL & Database Design</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+        </li>
+        <li class="skill-item">
+          <span class="skill-dot"></span>
+          <span class="skill-name">Narrative Storytelling</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 96%;"></div></div>
+        </li>
+        <li class="skill-item">
+          <span class="skill-dot"></span>
+          <span class="skill-name">Statistical Analysis & Modeling</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+        </li>
+        <li class="skill-item">
+          <span class="skill-dot"></span>
+          <span class="skill-name">Dashboard Design (Figma, Looker)</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 83%;"></div></div>
+        </li>
+        <li class="skill-item">
+          <span class="skill-dot"></span>
+          <span class="skill-name">Taylor Swift Lyric Analysis</span>
+          <div class="skill-bar"><div class="skill-fill" style="width: 100%;"></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="reveal">
+    <div>
+      <p class="section-label">Say Hello</p>
+      <h2 class="section-heading">Let's tell<br />a story together.</h2>
+      <p class="contact-intro">Whether it's a project, a collaboration, or just a TS deep-dive — my inbox is open.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:you@email.com"><span>✉</span> you@email.com</a></li>
+        <li><a href="#"><span>in</span> LinkedIn</a></li>
+        <li><a href="#"><span>gh</span> GitHub</a></li>
+        <li><a href="#"><span>tw</span> Twitter / X</a></li>
+      </ul>
+    </div>
+    <div class="contact-form">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Taylor, perhaps?" />
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell me about your data story..."></textarea>
+      </div>
+      <div class="form-submit">
+        <button class="btn btn-primary" type="button">Send It ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-sig">Your Name</span>
+    <span class="footer-note">© 2026 · Data Storyteller · Made with ✦ and too many TS albums</span>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx = -100, my = -100, rx = -100, ry = -100;
+
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+    function animateCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top  = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px';
+        cursor.style.height = '20px';
+        ring.style.width = '52px';
+        ring.style.height = '52px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px';
+        cursor.style.height = '10px';
+        ring.style.width = '36px';
+        ring.style.height = '36px';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
